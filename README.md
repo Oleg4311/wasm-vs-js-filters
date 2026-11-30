@@ -79,7 +79,7 @@ node scripts/bench-browser.mjs 2 11 8 --out docs/bench.md   # замер в Chro
 
 Релизы (`v*`) собираются в CI после тестов, содержат модули, JS и контрольные суммы с подтверждением происхождения: `gh attestation verify wasm-vs-js-filters-v0.1.0.tar.gz --repo Oleg4311/wasm-vs-js-filters`.
 
-Лицензия: MIT. Сделано с помощью Claude.
+Лицензия: MIT.
 
 ---
 
@@ -89,4 +89,4 @@ node scripts/bench-browser.mjs 2 11 8 --out docs/bench.md   # замер в Chro
 
 On a 2 MP image in Chromium 159: WebAssembly is ≈1.6–2.4× faster than JS, SIMD up to 6.8× (3×3 sharpen), but the copy cost cuts the win on light filters (grayscale ×2.0 → ×1.5). Lessons from benchmarking itself: mixing `Uint8Array` and `Uint8ClampedArray` made V8 slower, and replacing per-sample division with a lookup table sped up the blur in both languages — the first naive comparison exaggerated the gap (up to 4× on grayscale and sharpen).
 
-Honest limits: single-threaded, no WebGL/WebGPU/Workers, Chromium numbers from one machine, my JS vs my Rust, five integer filters only. MIT licensed. Built with Claude.
+Honest limits: single-threaded, no WebGL/WebGPU/Workers, Chromium numbers from one machine, my JS vs my Rust, five integer filters only. MIT licensed.
